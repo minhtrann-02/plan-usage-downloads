@@ -1,0 +1,20 @@
+{
+  "version": "0.3.0",
+  "installers": {
+    "mac-arm64": {
+      "name": "Plan-Usage-mac-arm64.dmg",
+      "size": 1900832,
+      "sha256": "0b390852a0876f141f85bd11e50f61b6f298a79a2b951754aad4ded49c2ce270"
+    },
+    "mac-x64": {
+      "name": "Plan-Usage-mac-x64.dmg",
+      "size": 2045166,
+      "sha256": "0b42165e5968217a20522b869fff0602573654ab111748772f634cfcf0770973"
+    },
+    "win": {
+      "name": "Plan-Usage-windows-x64.exe",
+      "size": 1307541,
+      "sha256": "3f7140e0329c2c60914bc9212accaaa67dd37409fcf2bbd94c41e49a7f6d23b7"
+    }
+  }
+}

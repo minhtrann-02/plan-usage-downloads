@@ -1,0 +1,40 @@
+name: Publish installers
+on:
+  push:
+    branches: [main]
+    paths: ['installers/**', 'release.json', 'SHA256SUMS', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-installers
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify installers
+        run: |
+          (cd installers && sha256sum -c ../SHA256SUMS)
+          node - <<'JS'
+          const fs = require('node:fs');
+          const manifest = require('./release.json');
+          if (!/^\d+\.\d+\.\d+$/.test(manifest.version)) throw new Error('Invalid version');
+          for (const name of ['Plan-Usage-mac-arm64.dmg','Plan-Usage-mac-x64.dmg','Plan-Usage-windows-x64.exe']) {
+            const entry = Object.values(manifest.installers).find(item => item.name === name);
+            if (!entry || fs.statSync('installers/' + name).size !== entry.size) throw new Error('Invalid installer ' + name);
+          }
+          JS
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./release.json').version")
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" installers/*.dmg installers/*.exe SHA256SUMS --clobber
+            gh release edit "$tag" --latest
+          else
+            gh release create "$tag" installers/*.dmg installers/*.exe SHA256SUMS --target "$GITHUB_SHA" --title "Plan Usage $version" --notes 'Bộ cài macOS Apple Silicon, macOS Intel và Windows x64.' --latest
+          fi
