@@ -3,18 +3,18 @@
   "installers": {
     "mac-arm64": {
       "name": "Plan-Usage-mac-arm64.dmg",
-      "size": 1900832,
-      "sha256": "0b390852a0876f141f85bd11e50f61b6f298a79a2b951754aad4ded49c2ce270"
+      "size": 1917980,
+      "sha256": "c7d0bc744d9b02a5fc7d52171fab47ecaeb2b2ea00544e247ebf5cba69688396"
     },
     "mac-x64": {
       "name": "Plan-Usage-mac-x64.dmg",
-      "size": 2045166,
-      "sha256": "0b42165e5968217a20522b869fff0602573654ab111748772f634cfcf0770973"
+      "size": 2044321,
+      "sha256": "4a851cd305f58ace499ac47ace8b68f5e29f9a550d5cd83bb0250b3915214eac"
     },
     "win": {
       "name": "Plan-Usage-windows-x64.exe",
-      "size": 1307541,
-      "sha256": "3f7140e0329c2c60914bc9212accaaa67dd37409fcf2bbd94c41e49a7f6d23b7"
+      "size": 1308012,
+      "sha256": "016ef393e0d43d131a2ad0b8651a3717a459c3c6f821e196f4befe5b88b7e95f"
     }
   }
 }
